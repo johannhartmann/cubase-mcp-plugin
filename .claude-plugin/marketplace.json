@@ -1,0 +1,14 @@
+{
+  "name": "cubase-mcp",
+  "owner": {
+    "name": "Johann-Peter Hartmann"
+  },
+  "description": "Cubase MCP for AI assistants",
+  "plugins": [
+    {
+      "name": "cubase-mcp",
+      "source": "./",
+      "description": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Needs the Cubase MCP extension in Cubase (macOS)."
+    }
+  ]
+}

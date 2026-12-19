@@ -1,0 +1,20 @@
+{
+  "name": "cubase-mcp",
+  "interface": {
+    "displayName": "Cubase MCP"
+  },
+  "plugins": [
+    {
+      "name": "cubase-mcp",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
