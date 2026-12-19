@@ -19,8 +19,7 @@ Only an **audio content block** that reached you counts. Each of these is *not* 
 - your own description of a clip.
 
 If no audio block arrived, try the file once: `file` is a WAV on this computer, and some clients hand audio to the
-model when you open it with their own file tool (in Antigravity `read_file`). That counts only if the audio itself
-arrives, not text about it or bytes a script reads. If nothing arrives that way either, say so, work from
+model when you open it with their own tool for reading files. That counts only if the audio itself arrives, not text about it or bytes a script reads. If nothing arrives that way either, say so, work from
 measurements only, and name what remains unheard.
 
 ## Setup
