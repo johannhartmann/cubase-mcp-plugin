@@ -64,7 +64,7 @@ You need not call them: ask for what you want, and the assistant loads the skill
 
 ## About this repository
 
-It is generated from [johannhartmann/cubase-mcp](https://github.com/johannhartmann/cubase-mcp) (version 1.0.0); issues and
+It is generated from [johannhartmann/cubase-mcp](https://github.com/johannhartmann/cubase-mcp) (version 0.9.0); issues and
 changes belong there. The skills are unchanged copies. `plugin.json` and `mcp.json` follow the
 [Agent Plugins](https://agent-plugins.org) format; `.claude-plugin/`, `.mcp.json`, `mcp_config.json` and
 `gemini-extension.json` say the same for clients with a format of their own.
