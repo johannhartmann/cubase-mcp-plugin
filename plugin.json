@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cubase-mcp",
-  "version": "0.9.2",
-  "description": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Needs the Cubase MCP extension in Cubase (macOS).",
+  "version": "1.0.2",
+  "description": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Requires the Cubase MCP extension on Windows x64 or macOS with Apple silicon.",
   "author": {
     "name": "Johann-Peter Hartmann",
     "url": "https://github.com/johannhartmann"
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Cubase MCP",
         "shortDescription": "Work in the open Cubase project",
-        "longDescription": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Needs the Cubase MCP extension in Cubase (macOS).",
+        "longDescription": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Requires the Cubase MCP extension on Windows x64 or macOS with Apple silicon.",
         "developerName": "Johann-Peter Hartmann",
         "category": "Productivity",
         "capabilities": [

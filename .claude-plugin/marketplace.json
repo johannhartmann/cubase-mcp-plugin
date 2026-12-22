@@ -8,7 +8,7 @@
     {
       "name": "cubase-mcp",
       "source": "./",
-      "description": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Needs the Cubase MCP extension in Cubase (macOS)."
+      "description": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Requires the Cubase MCP extension on Windows x64 or macOS with Apple silicon."
     }
   ]
 }

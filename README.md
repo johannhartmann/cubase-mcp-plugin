@@ -2,24 +2,32 @@
 
 Work with an AI assistant in the project that is open in **Cubase 16**: *"Write a bass line under the chorus"*, *"Why is
 the vocal hard to understand?"*, *"Take that back"*. This plugin connects your assistant to
-[Cubase MCP](https://github.com/johannhartmann/cubase-mcp) and adds 25 [Agent Skills](https://agentskills.io) for
+[Cubase MCP](https://github.com/johannhartmann/cubase-mcp) and adds 27 [Agent Skills](https://agentskills.io) for
 arranging, mixing, melodies and lyrics, and sound choice.
 
 ## Install
 
-**1. Cubase MCP itself.** It runs inside Cubase, on a Mac with Apple silicon and macOS 15 or later. Follow steps 1 to 3 of
-its [Quick start](https://github.com/johannhartmann/cubase-mcp#quick-start). Without it, this plugin has skills but no
-tools.
+**1. Install the Cubase extension.** Follow the [Windows x64](https://github.com/johannhartmann/cubase-mcp#windows-x64)
+or [macOS 15+ on Apple silicon](https://github.com/johannhartmann/cubase-mcp#macos) instructions.
+Open a project in Cubase 16 and enable **Cubase MCP** in the right zone under Project Plug-ins.
+The extension supplies the tools. This assistant plugin supplies the connection and skills.
 
-**2. This plugin**, with the command for your assistant, in a terminal:
+**2. Connect your assistant.** Use one connection per client. If you plan to use this plugin,
+skip that client's registration in Windows setup. If setup already registered `cubase-mcp-16`,
+you can use that connection directly. To install this plugin instead, remove the duplicate server entry
+and run the commands for your assistant.
 
 | Assistant | Command |
 |---|---|
 | Claude Code | `claude plugin marketplace add johannhartmann/cubase-mcp-plugin`<br>`claude plugin install cubase-mcp@cubase-mcp` |
-| Codex, ChatGPT desktop app | `codex plugin marketplace add johannhartmann/cubase-mcp-plugin`<br>`codex plugin add cubase-mcp@cubase-mcp` |
+| Codex, ChatGPT desktop app | `codex mcp add cubase-mcp --url http://127.0.0.1:7720/mcp` (the tools), then<br>`codex plugin marketplace add johannhartmann/cubase-mcp-plugin`<br>`codex plugin add cubase-mcp@cubase-mcp` (the skills) |
 | Gemini for Mac (its Antigravity button) | `/Applications/Gemini.app/Contents/Helpers/agy plugin install https://github.com/johannhartmann/cubase-mcp-plugin` |
 | Antigravity | `agy plugin install https://github.com/johannhartmann/cubase-mcp-plugin` |
 | Gemini CLI | `gemini extensions install https://github.com/johannhartmann/cubase-mcp-plugin` |
+
+On a Mac the installer package connects these assistants itself, Codex included, and links the skills: you need
+none of the commands. For Codex the plugin brings only the skills: Codex shows the tools of a plugin only up to 64 KB
+in all, which would leave out most of the tools, so the server is its own entry in Codex.
 
 **3. Try it.** Restart the assistant, open a project in Cubase, start a new chat and ask: *"Which project is open in
 Cubase, and what sections does it contain? Leave it unchanged."*
@@ -27,8 +35,9 @@ Cubase, and what sections does it contain? Leave it unchanged."*
 Claude Desktop, other clients, updating, removing, and what to do when it does not work:
 **[Connect your assistant](https://github.com/johannhartmann/cubase-mcp/blob/main/docs/clients.md)**.
 
-Good to know: the connection goes to `http://127.0.0.1:7720/mcp` on your own Mac. If you added that server by hand
-before, remove that entry, or every tool appears twice. Save your project before you let an assistant change it.
+The plugin connects to `http://127.0.0.1:7720/mcp` on the computer running Cubase.
+Ask for `cubase_status` to check the connection and `diagnostics` for features available on your build.
+Save your project before you let an assistant change it.
 
 ## The skills
 
@@ -39,6 +48,7 @@ You need not call them: ask for what you want, and the assistant loads the skill
 | [cubase-adapt-reference](skills/cubase-adapt-reference/SKILL.md) | Find the production decision that makes a reference section work (a delayed bass entry, a subdivision change, an added octave, a pre-chorus gap, a widening return) and realize it with the target song's own material. |
 | [cubase-arrange-by-ear](skills/cubase-arrange-by-ear/SKILL.md) | Make a section entrance (usually a chorus) land harder by changing the arrangement, not the level. |
 | [cubase-counterline](skills/cubase-counterline/SKILL.md) | Write an instrumental countermelody, answer phrase or obbligato line around an existing lead in Cubase, so that it moves when the lead holds or rests and never competes with it, and check that by ear. |
+| [cubase-delivery](skills/cubase-delivery/SKILL.md) | Get a finished mix out of Cubase as release files - check it before export (clipping, true peak, loudness, silence at the ends, phase, balance against a reference), export the versions that are asked for (full mix, instrumental, a cappella, stems) with the same range and tail, check every written file and its AAC, MP3 or Opus preview, and hand over a delivery sheet. |
 | [cubase-hook-clarity](skills/cubase-hook-clarity/SKILL.md) | Find out whether a weak hook is caused by the tune or by the accompaniment, by comparing its repetitions and auditioning tightly scoped variations. |
 | [cubase-listening](skills/cubase-listening/SKILL.md) | Listen to a Cubase passage or an approved reference through Cubase MCP and say what is heard with evidence. |
 | [cubase-loop-to-song](skills/cubase-loop-to-song/SKILL.md) | Grow a looping 4- or 8-bar idea into a song form (intro, verse, pre-chorus, chorus, bridge, outro) with contrast and an energy curve, laid out on Cubase's arranger track and checked by ear at every section change. |
@@ -57,6 +67,7 @@ You need not call them: ask for what you want, and the assistant loads the skill
 | [cubase-song-session](skills/cubase-song-session/SKILL.md) | Run a songwriting session in Cubase from a brief to chosen, comparable versions of a song's key moment and onward to a full form, the way a writing camp works - several short attempts, a separate blind listening session, then focused work by the right skill on what holds the best draft back. |
 | [cubase-synth-match](skills/cubase-synth-match/SKILL.md) | Move a synth sound toward a reference (attack, filter, decay, space) through short, reversible, level-matched listening trials on the plug-in's real parameters. |
 | [cubase-take-coach](skills/cubase-take-coach/SKILL.md) | After a recorded take, listen to the confirmed passage in context and give one concrete performance note (or none for a clean take). |
+| [cubase-tool-guide](skills/cubase-tool-guide/SKILL.md) | Start here for any work in Cubase through cubase-mcp. |
 | [cubase-topline](skills/cubase-topline/SKILL.md) | Write melody candidates (a vocal topline or an instrumental lead) over an existing chord progression in Cubase, shaped by contour, range and phrase, optionally set to given lyrics with their stresses, and compare them by ear. |
 | [cubase-transitions](skills/cubase-transitions/SKILL.md) | Design and audition ways into a section (drum fills, breaks, rests, delay or reverb throws) and check the landing by ear in Cubase. |
 | [cubase-vocal-arrangement](skills/cubase-vocal-arrangement/SKILL.md) | Plan doubles, backing harmonies and vocal answers around an existing lead, with recording cues and editable guide MIDI. |
@@ -64,9 +75,9 @@ You need not call them: ask for what you want, and the assistant loads the skill
 
 ## About this repository
 
-It is generated from [johannhartmann/cubase-mcp](https://github.com/johannhartmann/cubase-mcp) (version 0.9.2); issues and
-changes belong there. The skills are unchanged copies. `plugin.json` and `mcp.json` follow the
-[Agent Plugins](https://agent-plugins.org) format; `.claude-plugin/`, `.mcp.json`, `mcp_config.json` and
+It is generated from [johannhartmann/cubase-mcp](https://github.com/johannhartmann/cubase-mcp) (version 1.0.2); issues and
+changes belong there. The skills are unchanged copies. `plugin.json` follows the
+[Agent Plugins](https://agent-plugins.org) format (without `mcp.json`, see Codex above); `.claude-plugin/`, `.mcp.json`, `mcp_config.json` and
 `gemini-extension.json` say the same for clients with a format of their own.
 
 License: Apache-2.0. Cubase is a trademark of Steinberg Media Technologies GmbH. This project is not affiliated with
