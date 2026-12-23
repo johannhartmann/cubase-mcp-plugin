@@ -2,7 +2,7 @@
 
 Work with an AI assistant in the project that is open in **Cubase 16**: *"Write a bass line under the chorus"*, *"Why is
 the vocal hard to understand?"*, *"Take that back"*. This plugin connects your assistant to
-[Cubase MCP](https://github.com/johannhartmann/cubase-mcp) and adds 27 [Agent Skills](https://agentskills.io) for
+[Cubase MCP](https://github.com/johannhartmann/cubase-mcp) and adds 32 [Agent Skills](https://agentskills.io) for
 arranging, mixing, melodies and lyrics, and sound choice.
 
 ## Install
@@ -46,20 +46,25 @@ You need not call them: ask for what you want, and the assistant loads the skill
 | Skill | Use it to |
 |---|---|
 | [cubase-adapt-reference](skills/cubase-adapt-reference/SKILL.md) | Find the production decision that makes a reference section work (a delayed bass entry, a subdivision change, an added octave, a pre-chorus gap, a widening return) and realize it with the target song's own material. |
+| [cubase-anti-triviality](skills/cubase-anti-triviality/SKILL.md) | Diagnose why a specific passage sounds naive, mechanical or generic. |
 | [cubase-arrange-by-ear](skills/cubase-arrange-by-ear/SKILL.md) | Make a section entrance (usually a chorus) land harder by changing the arrangement, not the level. |
 | [cubase-counterline](skills/cubase-counterline/SKILL.md) | Write an instrumental countermelody, answer phrase or obbligato line around an existing lead in Cubase, so that it moves when the lead holds or rests and never competes with it, and check that by ear. |
+| [cubase-creative-director](skills/cubase-creative-director/SKILL.md) | Direct a complete Cubase production across stages with explicit choices and listening checks. |
 | [cubase-delivery](skills/cubase-delivery/SKILL.md) | Get a finished mix out of Cubase as release files - check it before export (clipping, true peak, loudness, silence at the ends, phase, balance against a reference), export the versions that are asked for (full mix, instrumental, a cappella, stems) with the same range and tail, check every written file and its AAC, MP3 or Opus preview, and hand over a delivery sheet. |
 | [cubase-hook-clarity](skills/cubase-hook-clarity/SKILL.md) | Find out whether a weak hook is caused by the tune or by the accompaniment, by comparing its repetitions and auditioning tightly scoped variations. |
 | [cubase-listening](skills/cubase-listening/SKILL.md) | Listen to a Cubase passage or an approved reference through Cubase MCP and say what is heard with evidence. |
 | [cubase-loop-to-song](skills/cubase-loop-to-song/SKILL.md) | Grow a looping 4- or 8-bar idea into a song form (intro, verse, pre-chorus, chorus, bridge, outro) with contrast and an energy curve, laid out on Cubase's arranger track and checked by ear at every section change. |
 | [cubase-lyrics-to-melody](skills/cubase-lyrics-to-melody/SKILL.md) | Write or revise song lyrics in a character's voice and fit them to a melody that exists in Cubase, syllable by syllable, with stresses, vowels, breaths and phrase rhymes checked against the notes. |
+| [cubase-melodic-intelligence](skills/cubase-melodic-intelligence/SKILL.md) | Develop and compare alternative hook melodies while keeping the agreed lyrics and chords. |
 | [cubase-mix-by-ear](skills/cubase-mix-by-ear/SKILL.md) | Diagnose a mix problem (a masked word, a lost entrance, a muddy passage) by listening to controlled alternatives in Cubase, then try the smallest useful change. |
 | [cubase-motif-development](skills/cubase-motif-development/SKILL.md) | Develop a short motif through a song in Cubase (sequence, inversion, rhythmic displacement, augmentation, fragmentation, register and harmony changes) so each section varies it instead of repeating it, and hear the variants in place. |
 | [cubase-orchestrate](skills/cubase-orchestrate/SKILL.md) | Turn a piano or keyboard sketch into idiomatic, playable parts for strings, woodwinds and brass in Cubase, keeping protected melody and bass. |
 | [cubase-performance-realism](skills/cubase-performance-realism/SKILL.md) | Make programmed MIDI parts in Cubase sound played (velocity shapes, timing feel, note lengths, CC 1 and CC 11 dynamics, articulations) by first finding what sounds mechanical, then trying the smallest changes and hearing them against the original. |
 | [cubase-phrase-to-part](skills/cubase-phrase-to-part/SKILL.md) | Turn a hummed, sung, played or beatboxed phrase into an editable MIDI part in Cubase (melody or drums), keeping the intended phrasing. |
 | [cubase-preset-by-role](skills/cubase-preset-by-role/SKILL.md) | Choose an instrument preset by how it plays in the song (attack, decay, register, room for the vocal), auditioned in Cubase. |
+| [cubase-production-critic](skills/cubase-production-critic/SKILL.md) | Assess a mix, demo or revision using audible evidence and explicit limits. |
 | [cubase-rebuild-reference](skills/cubase-rebuild-reference/SKILL.md) | Rebuild a passage of a stereo recording or stems as separate, editable Cubase tracks (drums, bass, chords, lead, answers). |
+| [cubase-reference-intelligence](skills/cubase-reference-intelligence/SKILL.md) | Compare a Cubase passage with a reference by musical role and matched listening windows. |
 | [cubase-reharmonize](skills/cubase-reharmonize/SKILL.md) | Offer two or three alternative chord paths for a section (substitutions, a new bass line under the same tune, a key change into a section), write them on Cubase's chord track and compare them by ear against the original while the melody stays fixed. |
 | [cubase-rhythm-section](skills/cubase-rhythm-section/SKILL.md) | Write a bass line and a drum part that fit an existing chord progression and groove in Cubase, lock the bass to the kick, and check the pocket by ear. |
 | [cubase-score-to-picture](skills/cubase-score-to-picture/SKILL.md) | Fit music to picture cues in Cubase. |
@@ -71,11 +76,11 @@ You need not call them: ask for what you want, and the assistant loads the skill
 | [cubase-topline](skills/cubase-topline/SKILL.md) | Write melody candidates (a vocal topline or an instrumental lead) over an existing chord progression in Cubase, shaped by contour, range and phrase, optionally set to given lyrics with their stresses, and compare them by ear. |
 | [cubase-transitions](skills/cubase-transitions/SKILL.md) | Design and audition ways into a section (drum fills, breaks, rests, delay or reverb throws) and check the landing by ear in Cubase. |
 | [cubase-vocal-arrangement](skills/cubase-vocal-arrangement/SKILL.md) | Plan doubles, backing harmonies and vocal answers around an existing lead, with recording cues and editable guide MIDI. |
-| [cubase-vocal-direction](skills/cubase-vocal-direction/SKILL.md) | Turn a melody and its lyrics in Cubase into a sung demo with a synthetic voice (Synthesizer V Studio through sing_melody), check that every syllable sits on its note, listen for words, stress, breath and range, and direct the performance section by section (tension, breathiness, loudness, vibrato), comparing versions blind. |
+| [cubase-vocal-direction](skills/cubase-vocal-direction/SKILL.md) | Turn a melody and its lyrics in Cubase into a sung demo with Omnivocal, the singer that comes with Cubase (through sing_melody), check that every syllable sits on its note, listen for words, stress, breath and range, and direct the voice (singing style, power, air, formant, vibrato), comparing versions blind. |
 
 ## About this repository
 
-It is generated from [johannhartmann/cubase-mcp](https://github.com/johannhartmann/cubase-mcp) (version 1.0.2); issues and
+It is generated from [johannhartmann/cubase-mcp](https://github.com/johannhartmann/cubase-mcp) (version 1.0.3); issues and
 changes belong there. The skills are unchanged copies. `plugin.json` follows the
 [Agent Plugins](https://agent-plugins.org) format (without `mcp.json`, see Codex above); `.claude-plugin/`, `.mcp.json`, `mcp_config.json` and
 `gemini-extension.json` say the same for clients with a format of their own.

@@ -1,6 +1,6 @@
 {
   "name": "cubase-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Requires the Cubase MCP extension on Windows x64 or macOS with Apple silicon.",
   "mcpServers": {
     "cubase-mcp": {
