@@ -1,7 +1,7 @@
 {
   "name": "cubase-mcp",
   "interface": {
-    "displayName": "Cubase MCP"
+    "displayName": "MCP for Cubase"
   },
   "plugins": [
     {

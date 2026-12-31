@@ -1,7 +1,7 @@
 ---
 name: cubase-adapt-reference
 description: Find the production decision that makes a reference section work (a delayed bass entry, a subdivision change, an added octave, a pre-chorus gap, a widening return) and realize it with the target song's own material. Use when the musician wants their song to do what a reference does. Not for copying a reference's parts (use cubase-rebuild-reference) or matching its loudness and tonal balance (compare_reference, see cubase-tool-guide).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills (its scripts/listen.py needs Python 3).
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills (its scripts/listen.py needs Python 3).
 ---
 
 # Adapt a technique from a reference
@@ -21,6 +21,10 @@ Follow `cubase-listening`. The reference is only read; the target keeps its own 
 
 ## 1. Match the sections
 
+- On the project side, use `find_tracks` to separate the protected parts and `find_events` to locate
+  the first entrance and release in the target section. Compare those anchors with the approved reference
+  excerpt in its own seconds. Keep the reference out of every project edit.
+
 - Run `compare_structure` with the reference file. Pass `reference_bpm` (and `reference_first_bar` for a pickup
   at the start) when the musician knows them: an inferred tempo can be off by half or double, and then every
   reference bar number is wrong.
@@ -35,7 +39,7 @@ Follow `cubase-listening`. The reference is only read; the target keeps its own 
 - Show the musician any ambiguous pickup, boundary or section label before planning edits.
 
 **Hearing the reference.** `preview_audio` plays renders of the open project and references the musician
-approved in the companion (`reference`). For a reference file without that, import it with `import_audio` onto a
+approved in the MCP for Cubase editor (`reference`). For a reference file without that, import it with `import_audio` onto a
 new track placed after the song's end, render that track with `export_mix` (`tracks`, a range in seconds) and
 preview the render. The bar lines in that preview are the project's, not the reference's: use seconds. Delete the
 track (`update_track` `delete: true`) when done.

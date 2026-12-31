@@ -1,12 +1,12 @@
 ---
 name: cubase-tool-guide
-description: Start here for any work in Cubase through cubase-mcp. Says which of its tools fits a task (read, write notes, arrange, sounds, mix, automation, recording, listening, comparing, delivery), how changes are grouped, checked and taken back, what to do when a call fails, and which Cubase skill takes over. Use before the first cubase-mcp call of a task and whenever it is unclear which tool to use. Not a workflow of its own; it hands over to the other cubase-* skills.
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server. Judging sound follows the cubase-listening skill.
+description: Start here when using MCP for Cubase. Says which of its tools fits a task (read, write notes, arrange, sounds, mix, automation, recording, listening, comparing, delivery), how changes are grouped, checked and taken back, what to do when a call fails, and which Cubase skill takes over. Use before the first tool call of a task and whenever it is unclear which tool to use. Not a workflow of its own; it hands over to the other cubase-* skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent. Judging sound follows the cubase-listening skill.
 ---
 
-# Working in Cubase through cubase-mcp
+# Using MCP for Cubase
 
-cubase-mcp edits the project that is open in Cubase, live, while the musician works in it too. This skill is the map:
+MCP for Cubase edits the project that is open in Cubase, live, while the musician works in it too. This skill is the map:
 the first calls, the rules every change follows, the tool for each kind of task, and the skill to hand over to.
 The tool descriptions have the parameters; read the one you call.
 
@@ -45,10 +45,35 @@ The tool descriptions have the parameters; read the one you call.
   old settings would be `lost`.
 - **Never save on your own.** `save_project` only when the musician asks or agrees: a save cannot be undone. A
   `save_project` with `copy: true` is a safe way back before a big change, and leaves the project file alone.
-- **Access modes are the musician's decision.** A refusal that names the access mode (listen only, change with a way
-  back, everything): tell the musician; do not work around it with other tools.
+- **Access modes are the musician's decision.** A refusal that names the access mode (Read only, Edit together,
+  Full access): tell the musician; do not work around it with other tools.
 - **Audible changes are checked by ear.** After a change that should sound different, render the passage and judge it
   as `cubase-listening` says, against the version before. A setter's success is not proof that it sounds different.
+
+### From a search to a safe edit
+
+- Preserve the musician’s selection. Use `find_tracks` to narrow by name, type, direct parent folder or output.
+  Pass the matching IDs to `find_events` with a cycle marker or a time range. Parts overlap the range.
+  Notes start inside it, including the start and excluding the end. Include the lead-in to catch held notes.
+  Compare `total` with the rows returned. Narrow the search or raise the limit before using a partial list.
+  Resolve ambiguous roles with the musician. Use IDs from the active project and refresh after edits.
+- Only change the view when requested. `set_selection` takes track IDs or uniquely named part/event IDs
+  in `parts`. Explicit selection requires unique names and the installed Project Logical Editor preset. Verify the returned IDs
+  before `project_view`. Both use command permission. Test the action with `check_only: true` first.
+  For `action: "toggle_disabled"`, `enabled` describes selection eligibility. Neither it nor the host hint reports the
+  current activation state. Confirm that state in Cubase before toggling once. Never retry a toggle blindly.
+- Use `tracks` instead of `track` for the same `update_track`, `set_mixer`, `set_send`, `set_channel_eq` or
+  `set_insert` operation on 1–64 distinct targets. Inspect each target first. Match insert identity and slot,
+  send destination and EQ band as applicable. Separate exceptions and exclude protected tracks.
+  For the same **offset**, pass e.g. `volume_delta_db: -2` to `adjust_levels`. Exclude silent faders, automation-controlled
+  volume and out-of-range results. For a common **absolute level**, use `set_mixer` with e.g. `volume_db: -12`.
+  Whole-channel changes affect every section. Avoid applying the same gain to a bus and its members.
+- A batch can stop after some tracks changed. Check `completed`, per-track recovery and actual state, close
+  the change set and review a revert plan before retrying only the unresolved targets. Never reapply the whole offset.
+- Preview `manage_inserts` with the exact source and destination and omit `apply`. Compare both slots
+  again before committing. Transfer only writable exposed parameters and bypass. Private plug-in state,
+  automation and side-chain routing do not travel. Get approval for loss before moving, swapping or
+  overwriting with `discard: true`. Verify parameters and listen after applying.
 
 ## 3. Which tool for which task
 
@@ -58,6 +83,9 @@ The tool descriptions have the parameters; read the one you call.
 | --- | --- |
 | The project at a glance | `project_summary`, `project_overview` |
 | What is selected | `get_selection` |
+| Search by track, folder or output and find parts or notes in a passage | `find_tracks`, `find_events` |
+| Select tracks or parts by ID and verify the result | `set_selection`. For individual notes pass IDs to `edit_notes` instead. |
+| Zoom, fold folders, move or disable selected tracks | `project_view`. Check availability first. Toggle only audio, MIDI or instrument tracks in the same state and verify before repeating. |
 | Notes, controllers, articulations | `get_notes`, `get_controllers`, `get_articulations`, `get_expression_maps` |
 | Chords and keys on the chord track | `get_chords_and_keys` |
 | Chords and key from the notes themselves | `analyze_harmony` |
@@ -103,6 +131,7 @@ The tool descriptions have the parameters; read the one you call.
 | Rank presets by how close they sound to a reference | `find_similar_sounds` |
 | Load the instrument of a track | `set_instrument` |
 | Load a sound or effect preset | `load_preset` |
+| Compare, copy, move or swap insert settings | `manage_inserts`. Preview first. Only exposed writable parameters and bypass transfer. |
 | Put an effect in an insert slot | `get_inserts`, `set_insert` |
 | Effect parameters | `get_plugin_params`, `set_plugin_params` |
 | Keep a sound while the musician tweaks a plug-in by hand, then compare | `watch_sound` |
@@ -111,6 +140,8 @@ The tool descriptions have the parameters; read the one you call.
 
 | Task | Tool |
 | --- | --- |
+| Trace a silent channel through main outputs | `trace_signal`. Check the sends separately and render to verify sound. |
+| Change several faders by the same number of dB | `adjust_levels`. Read completed steps before retrying a partial batch. |
 | Volume, pan, mute, solo, output | `get_mixer`, `set_mixer` |
 | A level to a **measured** target (e.g. bass 2 LU down in the chorus) | `tune_to_target` |
 | Channel EQ; gate, compressor, limiter | `get_channel_strip`, `set_channel_eq`, `set_channel_strip` |
@@ -175,7 +206,7 @@ The tool descriptions have the parameters; read the one you call.
 | A Cubase function no tool covers | `list_commands`, then `run_command` (last resort: acts on the focused window and selection, recovery unknown) |
 | Connection and problems | `cubase_status`, `diagnostics` |
 
-The `debug_*` tools and `raw_request` are for developing cubase-mcp, not for musical work.
+The `debug_*` tools and `raw_request` are for developing MCP for Cubase, not for musical work.
 
 ## 4. Tools that are easy to mix up
 
@@ -196,7 +227,7 @@ The `debug_*` tools and `raw_request` are for developing cubase-mcp, not for mus
   for you, a measured trial on a passage that stays live until it is reverted.
 - **`edit_time`, `edit_arrangement` or `update_events`?** All tracks over a range, whole parts and events, the
   properties of one part or event.
-- **Audio events or `get_events`?** Parts and audio events (with their ids, fades and lengths) are in
+- **Audio events or `get_events`?** Locate parts and audio events with `find_events` and inspect details in
   `project_overview`; change them with `update_events` or `edit_arrangement`. `get_events` is something else: the log
   of what the musician or another client did in Cubase.
 - **`check_delivery` or `analyze_audio`?** Files that exist, for delivery; a render of the project, for judging.

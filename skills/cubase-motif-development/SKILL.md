@@ -1,7 +1,7 @@
 ---
 name: cubase-motif-development
 description: Develop a short motif through a song in Cubase (sequence, inversion, rhythmic displacement, augmentation, fragmentation, register and harmony changes) so each section varies it instead of repeating it, and hear the variants in place. Use when a hook or riff repeats unchanged and the musician wants it to evolve, or wants material for a new section built from an existing idea. Not for writing a first hook (use cubase-topline) or finding out why a hook gets lost (use cubase-hook-clarity).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Develop a motif
@@ -20,6 +20,9 @@ by ear, in context. If no audio block reached you, say so and name what remains 
 - Open a change set (`begin_changes`) before the first edit and close it (`end_changes`) after the last.
 
 ## 1. Pin down the motif
+
+- Search `find_events` on the motif track for its opening pitch. Use `get_notes` around each hit
+  to confirm the rhythm and interval pattern. Check transposed returns without the pitch filter.
 
 - `get_notes` over the motif: its pitches, onsets and lengths as positions. Name its identity in one line: the
   interval shape (for example "up a fourth, down a step, down a step"), the rhythm (for example "two eighths and a

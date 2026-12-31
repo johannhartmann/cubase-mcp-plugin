@@ -1,7 +1,7 @@
 ---
 name: cubase-song-audition
 description: Compare versions of the same song moment (choruses, hooks, verses, endings) in Cubase blind and level-matched, in separate passes - first the audio alone, then against the brief, then in another order with an unchanged control - place every weakness at a time in the clip, narrow its cause with one counter-test, and return keep, change, equal or undecidable with one concrete revision to try. Use when several song versions or ideas must be chosen between, when a session asks which chorus works, or before keeping a change to a song. Not for choosing an instrument sound (use cubase-preset-by-role) or a mix change on one passage (use cubase-mix-by-ear).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills. Works with the song folder of cubase-song-session.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills. Works with the song folder of cubase-song-session.
 ---
 
 # Audition song versions
@@ -86,9 +86,13 @@ Test one change at a time against the current favourite. A tie keeps the unchang
 
 ## 6. Decide and record
 
-- **The musician picks** in the companion's Auditions page; `audition_takes` `status` shows the pick, `reveal` what
+- **The musician picks** in the Cubase editor’s Blind comparison window; `audition_takes` `status` shows the pick, `reveal` what
   each take was. Record their pick apart from your assessment. Before their pick a blind audition stays blind: report
   your votes by take number and wait.
+- Keep project metadata out of the blind passes. Only after the choice is revealed, and only if the
+  project still corresponds to that take, use `find_events` to locate a disputed entrance or `trace_signal`
+  to investigate a missing layer. Record the evidence separately from the original vote. Leave routing,
+  selection and levels untouched.
 - The outcome is one of: keep (the current version stays), change (one named revision to try), equal, undecidable.
   The older version may win.
 - Write the review into the song folder (`reviews/`, format in `cubase-song-session`) and run its check.

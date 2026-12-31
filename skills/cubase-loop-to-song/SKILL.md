@@ -1,7 +1,7 @@
 ---
 name: cubase-loop-to-song
 description: Grow a looping 4- or 8-bar idea into a song form (intro, verse, pre-chorus, chorus, bridge, outro) with contrast and an energy curve, laid out on Cubase's arranger track and checked by ear at every section change. Use when the musician is stuck on a loop and wants it turned into a full arrangement or a form to try. Not for one entrance that should land harder (use cubase-arrange-by-ear), the transitions alone (use cubase-transitions) or a song from a brief (use cubase-song-session).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # From a loop to a song
@@ -21,7 +21,12 @@ listener notices. If no audio block reached you, say so and name the joins that 
 
 ## 1. Read the loop
 
-- `project_overview` for tracks, parts and their ranges; `get_markers` and `get_arranger` for existing sections.
+- Use `find_tracks` for the loop’s layers and `find_events` across the loop boundaries. Mark pickups and
+  parts that extend past the loop so a copy does not double their attacks. For an explicit organization
+  request, move only the new layers together with `update_track` (`tracks` and `folder`). Verify membership
+  with `find_tracks` before selecting the folder with `set_selection` and checking `project_view` for folding.
+
+- Read `get_markers` and `get_arranger` for existing sections. Use `project_overview` for a full inventory only when needed.
 - Per track, the role: drums, bass, chords, lead, texture (`get_notes`; `analyze_harmony` for the chords and key;
   `analyze_timing` for the groove).
 - Render the loop once (`export_mix` over its range) and listen: what carries it (a riff, the groove, a chord

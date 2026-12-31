@@ -1,11 +1,11 @@
 ---
 name: cubase-anti-triviality
 description: Diagnose why a specific passage sounds naive, mechanical or generic. Not for a full mix critique, use cubase-production-critic.
-compatibility: Requires cubase-tool-guide and Cubase MCP. Use cubase-listening for audible judgments.
+compatibility: Requires cubase-tool-guide and MCP for Cubase. Use cubase-listening for audible judgments.
 ---
 # Musikalische Schwachstellen
 
-Nur Cubase MCP. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über Cubase MCP nutzen. Vor dem ersten Test das [gemeinsame Verfahren](../cubase-creative-director/references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
+Nur MCP for Cubase. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über MCP for Cubase nutzen. Vor dem ersten Test das [gemeinsame Verfahren](../cubase-creative-director/references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
 
 ## Absicht und Befund
 
@@ -14,6 +14,10 @@ Höre die Passage zuerst im Zusammenhang. Benenne ihre Funktion und ein Merkmal,
 Die Tabelle enthält Versuchsvorschläge. Bei reiner Kritik nur vorhandene Belege oder zustandsneutrale Hörfenster nutzen. Bei beauftragter Bearbeitung mit genau einer Gegenprobe je Kandidat beginnen.
 
 ## Gegenproben nach Verdacht
+
+Vergleiche bei Verdacht auf mechanische Wiederholung mit `find_events` die Einsätze im auffälligen Takt
+und in der Wiederholung. Prüfe mit `get_notes` auch Pausen und Akzente. Gleiche Werte allein rechtfertigen
+keinen Eingriff.
 
 | Eindruck | Isolierende Probe | Zwei Alternativen |
 | --- | --- | --- |

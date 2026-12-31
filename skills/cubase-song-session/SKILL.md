@@ -1,7 +1,7 @@
 ---
 name: cubase-song-session
 description: Run a songwriting session in Cubase from a brief to chosen, comparable versions of a song's key moment and onward to a full form, the way a writing camp works - several short attempts, a separate blind listening session, then focused work by the right skill on what holds the best draft back. Keeps a song folder (brief, candidates with locks, reviews) checked by a script. Use when the musician wants a song written or finished rather than one part, starts from a title, a hummed idea, a beat or a half-finished song, or asks for several hook or chorus options to choose from. Not for one part of a song (use the skill for that part, such as cubase-topline, cubase-lyrics-to-melody or cubase-rhythm-section).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, Python 3 for scripts/song.py, and the cubase-tool-guide, cubase-listening and cubase-song-audition skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, Python 3 for scripts/song.py, and the cubase-tool-guide, cubase-listening and cubase-song-audition skills.
 ---
 
 # Run a songwriting session
@@ -44,6 +44,12 @@ should cause it, and something sets the song apart from its references.
 Set the brief's `start` to `sentence`, `vocal`, `track` or `given`.
 
 ## 3. Open the ideas
+
+For each trial in an open project, use `find_tracks` to separate candidate layers from protected originals and `find_events`
+to check the target bars. Keep newly created IDs with the candidate. When organizing requested variants,
+use `update_track` with `tracks` for a common prefix or folder. Re-read membership after the batch.
+For an explicit activation request, select only the approved same-state audio, instrument or MIDI tracks
+with `set_selection` and check `project_view` before switching once. Use `export_mix` on the same range for each comparison.
 
 Use [ideas and concepts](references/concepts.md). With a free brief, the budget is six ideas, three concepts and
 three musical versions of each (the brief's `budget`); with a given melody, skip the melody search and spend the
@@ -92,7 +98,7 @@ Hand the versions to `cubase-song-audition`: same window, same lead-in, matched 
 change, equal or undecidable, with times and something to try.
 
 - From nine sketches keep three versions that differ in approach.
-- **Gate: hook.** The musician picks in the companion's Auditions page. Record the pick in the brief's `gates`.
+- **Gate: hook.** The musician picks in the Cubase editor’s Blind comparison window. Record the pick in the brief's `gates`.
 - Test one change at a time against the current favourite. A tie keeps the unchanged version. After the budget's
   repairs per spot (two by default) without a gain, keep the best version heard and record the conflict in `open`.
 

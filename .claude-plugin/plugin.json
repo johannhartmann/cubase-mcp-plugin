@@ -1,8 +1,9 @@
 {
-  "displayName": "Cubase MCP",
+  "displayName": "MCP for Cubase",
+  "icon": "./assets/logo.png",
   "name": "cubase-mcp",
-  "version": "1.0.5",
-  "description": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Requires the Cubase MCP extension on Windows x64 or macOS with Apple silicon.",
+  "version": "1.0.6",
+  "description": "Work in the open Cubase 16 project: edit MIDI, tracks and the mix, render and listen, and take back what got worse. Requires the MCP for Cubase extension on Windows x64 or macOS with Apple silicon.",
   "author": {
     "name": "Johann-Peter Hartmann",
     "url": "https://github.com/johannhartmann"

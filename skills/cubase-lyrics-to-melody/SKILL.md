@@ -1,7 +1,7 @@
 ---
 name: cubase-lyrics-to-melody
 description: Write or revise song lyrics in a character's voice and fit them to a melody that exists in Cubase, syllable by syllable, with stresses, vowels, breaths and phrase rhymes checked against the notes. Use when the musician has a vocal melody (MIDI or a guide part) and wants words for it, wants a hook line or a verse rewritten, or wants to know why a line sings badly. Not for writing the melody (use cubase-topline) or hearing the words sung (use cubase-vocal-direction).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Lyrics on a melody
@@ -27,7 +27,8 @@ write it with `cubase-topline` first, or alongside: this skill hands it the stre
 
 ## 1. Read the melody as a grid
 
-- Find the lead: `project_overview` (track names), `get_notes` (a monophonic part, phrase shapes). If two tracks
+- Find the lead with `find_tracks`. Use `find_events` to separate overlapping guide parts, then
+  `get_notes` to confirm one voice and its phrase breaks. If two tracks
   are equally likely and the choice changes the words, ask.
 - Per phrase, from `get_notes`: each note's position, pitch and length, the rests (breaths), and the target note
   at the end. Under each long note, the chord: `get_chords_and_keys`, else `analyze_harmony`.

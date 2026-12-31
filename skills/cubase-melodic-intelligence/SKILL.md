@@ -1,13 +1,17 @@
 ---
 name: cubase-melodic-intelligence
 description: Develop and compare alternative hook melodies while keeping the agreed lyrics and chords. Not for a first topline, use cubase-topline.
-compatibility: Requires cubase-tool-guide and Cubase MCP. Use cubase-listening for audible judgments.
+compatibility: Requires cubase-tool-guide and MCP for Cubase. Use cubase-listening for audible judgments.
 ---
 # Melodieentwicklung
 
-Nur Cubase MCP. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über Cubase MCP nutzen. Vor dem ersten Test das [gemeinsame Verfahren](../cubase-creative-director/references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
+Nur MCP for Cubase. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über MCP for Cubase nutzen. Vor dem ersten Test das [gemeinsame Verfahren](../cubase-creative-director/references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
 
 ## Phrasenkarte
+
+Grenze bei mehreren Melodiespuren die gesuchte Stimme mit `find_tracks` ein. Vergleiche mit `find_events`
+die Noteneinsätze der Varianten im gleichen Zeitfenster. Berücksichtige beim Lesen der ganzen Phrase
+auch den Auftakt und übergebundene Töne.
 
 Lies mit get_notes Tonhöhen, Einsatz, Dauer und Lücken in Viertelschlägen. Notiere je Phrase ersten betonten Einsatz relativ zur Eins, Intervallschritte, längsten Ton, Bezug zum Akkord, Zielwort, Atemstelle und Verhältnis von Wiederholung zu Veränderung. Prüfe mit cubase-lyrics-to-melody die gesprochenen Betonungen. Markiere geschützte Silben, Tonumfang und Motive. Wenn die Stimme unbekannt ist, Register als vorläufig markieren.
 

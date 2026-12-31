@@ -1,7 +1,7 @@
 ---
 name: cubase-reharmonize
 description: Offer two or three alternative chord paths for a section (substitutions, a new bass line under the same tune, a key change into a section), write them on Cubase's chord track and compare them by ear against the original while the melody stays fixed. Use when the musician wants fresher, darker or more lifting harmony, or asks for a modulation. Not for a new melody over the chords (use cubase-topline) or a new bass line and drums (use cubase-rhythm-section).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Reharmonize a section
@@ -22,6 +22,10 @@ block reached you, say so, work from the notes and name what remains unheard.
   after the last.
 
 ## 1. Read what is there
+
+- Find the bass, melody and chord-playing tracks with `find_tracks`. Use `find_events` to inspect
+  parts overlapping each chord change. Check ties in `get_notes` before treating a sustained pitch
+  as a clash or changing a chord beneath it.
 
 - `get_chords_and_keys` over the section (or `section` for a cycle marker): the authored chords, the key track and
   the tracks that already follow the chord track (`followers`).

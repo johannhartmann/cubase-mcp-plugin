@@ -1,7 +1,7 @@
 ---
 name: cubase-preset-by-role
 description: Choose an instrument preset by how it plays in the song (attack, decay, register, room for the vocal), auditioned in Cubase. Use when the musician wants a sound that does a job in the arrangement, optionally like a reference sound. Not for fine-tuning one synth's parameters toward a sound (use cubase-synth-match).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # A preset by its role
@@ -41,6 +41,10 @@ the musician asks for more.
   one patch.
 
 ## 3. Audition
+
+Locate an exposed note with `find_events` on the source track. Check `trace_signal` if the preview
+and original seem to have different space or gain. On project channels with comparable insert slots,
+use `manage_inserts` in compare mode to identify processing bias. Leave the source chain intact.
 
 Run `audition_sounds` with the source `track`, the phrase (`section` or `from`/`to`) and the presets. Before
 comparing, sort the results and say why each one is set aside:

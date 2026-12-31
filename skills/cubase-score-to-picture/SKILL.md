@@ -1,7 +1,7 @@
 ---
 name: cubase-score-to-picture
 description: Fit music to picture cues in Cubase. Turn the musician's hit points (timecode or seconds) into markers, choose a tempo map so the important hits land on strong beats, and check that the music's events happen at the cue times. Use when the musician scores a film, game trailer or ad and gives the times where something must happen. Not for a song's own transitions without picture (use cubase-transitions).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills. The agent does not watch the video; it works from the cue times the musician gives.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills. The agent does not watch the video; it works from the cue times the musician gives.
 ---
 
 # Score to picture
@@ -23,6 +23,10 @@ audio block reached you, say so and name what remains unheard.
 - Open a change set (`begin_changes`) before the first edit and close it (`end_changes`) after the last.
 
 ## 1. Mark the cues
+
+- For each cue, query `find_events` with a short seconds-based window around the hit. Check the
+  start of overlapping clips against the picture and recheck after any tempo-map edit. If requested,
+  select the verified event IDs with `set_selection` and check `project_view` before zooming.
 
 - `write_markers` with `add`, one marker per cue at its time (`pos` in seconds, for example "12.32s"), named after
   the event ("Door slam"). A scene with a beginning and an end gets a cycle marker (`pos` and `end`).

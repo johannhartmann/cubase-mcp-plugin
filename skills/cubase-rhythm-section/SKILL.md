@@ -1,7 +1,7 @@
 ---
 name: cubase-rhythm-section
 description: Write a bass line and a drum part that fit an existing chord progression and groove in Cubase, lock the bass to the kick, and check the pocket by ear. Use when the musician has chords or a sketch and wants a rhythm section, or a bass line under existing drums, or drums under an existing bass. Not for making existing parts sound played (use cubase-performance-realism) or other chords (use cubase-reharmonize).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Bass and drums for a progression
@@ -49,6 +49,11 @@ for the snare and the vocal. If no audio block reached you, say so and name what
   to `off` before editing it by hand, or Cubase recomputes the notes on the next chord change.
 
 ## 3a. Kick and bass as one part
+
+Use `find_tracks` to distinguish the kick source from its group and returns. For MIDI drums, look up
+the actual kick mapping first. Use `find_events` with `kind: "note"` and that pitch on the drum track,
+then query bass notes separately over the same bars. Include one preceding beat to catch a held bass.
+If attacks vanish in the mix, check each channel with `trace_signal` before shifting notes.
 
 - Write attacks and ends: for the kick its attacks, for the bass also pitch, length and the gap to the next attack.
   A MIDI note end is not the sound's end; the decay is heard in the render.

@@ -1,10 +1,10 @@
 ---
 name: cubase-listening
-description: Listen to a Cubase passage or an approved reference through Cubase MCP and say what is heard with evidence. Use when a task needs the audio itself (a render, an audition take, a reference excerpt), not just numbers, or before any other Cubase skill that judges sound. Not for choosing between versions of a song (use cubase-song-audition) or fixing a mix problem (use cubase-mix-by-ear); those skills follow this one.
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide skill. scripts/listen.py needs Python 3 (standard library only).
+description: Listen to a Cubase passage or an approved reference through MCP for Cubase and say what is heard with evidence. Use when a task needs the audio itself (a render, an audition take, a reference excerpt), not just numbers, or before any other Cubase skill that judges sound. Not for choosing between versions of a song (use cubase-song-audition) or fixing a mix problem (use cubase-mix-by-ear); those skills follow this one.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide skill. scripts/listen.py needs Python 3 (standard library only).
 ---
 
-# Listening through Cubase MCP
+# Listening through MCP for Cubase
 
 This is the shared workflow for skills that judge sound in a Cubase project, for example a mix problem, a take or a
 preset. Other Cubase skills follow it before they decide anything by ear.
@@ -26,7 +26,7 @@ unheard.
 
 ## Setup
 
-1. Check that the Cubase MCP tools are there: call `cubase_status`. Without them, Cubase is not running, the
+1. Check that the MCP for Cubase tools are there: call `cubase_status`. Without them, Cubase is not running, the
    extension is off, or the client is not connected to `http://127.0.0.1:7720/mcp`. Say which, and stop.
 2. A tool or argument that a Cubase skill names is missing: the skills and the extension are of different versions.
    Tell the musician to update both, and do not work around it. The helper `scripts/listen.py` needs only Python 3
@@ -58,6 +58,10 @@ Read `cubase_status` once before you plan. The server checks the edition; the pl
 
 1. **Locate.** Read `project_summary` (sections, locators) and `get_selection`. Name the passage in bars
    (`9.1.1.0` to `11.1.1.0`). Keep it short: a word, a fill, an entrance.
+   For a named source, narrow `find_tracks` by folder or output and use `find_events` on the returned IDs
+   to locate the attack and its lead-in. Leave the selection alone. If a render is unexpectedly silent,
+   use `trace_signal` on the source channel. Check its main path, automation and separate sends before
+   interpreting a missing sound. A route alone cannot tell you what reached the listener.
 2. **Render the passage.** Call `export_mix` with `from` and `to`, adding `tracks` for a solo view. Keep the `file`
    and `revision` it returns.
 3. **Hear it.** Call `preview_audio` with `file`, `revision`, `kind: "audio"`, `media: true`, and `from_bar` /
@@ -97,7 +101,7 @@ Read `cubase_status` once before you plan. The server checks the edition; the pl
 | --- | --- | --- |
 | a render | `export_mix`, then `preview_audio(file, revision)` | the open project only |
 | an audition take | `audition_takes` prepare (`anonymous: true` keeps it blind), then `preview_audio(audition, take)` | the musician's pick reveals it, not yours |
-| a reference | the musician approves it in the companion; then `preview_audio(reference)` | its own seconds, no project bars |
+| a reference | the musician approves it in the MCP for Cubase editor; then `preview_audio(reference)` | its own seconds, no project bars |
 | an arranger chain | `export_mix(arranger_chain)`, then `preview_audio(file, segment)` | hard cuts at jumps, so tails end there |
 
 ## The helper's methods and their limits

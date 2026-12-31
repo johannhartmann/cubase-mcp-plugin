@@ -1,7 +1,7 @@
 ---
 name: cubase-orchestrate
 description: Turn a piano or keyboard sketch into idiomatic, playable parts for strings, woodwinds and brass in Cubase, keeping protected melody and bass. Use when the musician wants a sketch orchestrated or arranged for an ensemble. Not for programmed parts that sound stiff (use cubase-performance-realism) or new harmony under the sketch (use cubase-reharmonize).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Orchestrate a sketch
@@ -98,6 +98,11 @@ the musician's words) and close it after the last (`end_changes`), so the whole 
   breath; list those.
 
 ## 4. Listen
+
+Use `find_tracks` by section and `find_events` at each handoff to check entries against the sketch.
+If asked to organize the score, put each new family in its own existing folder with `update_track`
+and `tracks`. Verify the direct children. For an approved whole-track family trim use `adjust_levels` on the players
+once, excluding their group and the sketch. Keep expression curves and solo lines independent.
 
 1. Render a short passage of each section of the ensemble (`export_mix` with `tracks`), then the whole ensemble in
    context. The first render right after loading an instrument can be silent: render again.

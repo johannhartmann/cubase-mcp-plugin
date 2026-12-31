@@ -1,7 +1,7 @@
 ---
 name: cubase-performance-realism
 description: Make programmed MIDI parts in Cubase sound played (velocity shapes, timing feel, note lengths, CC 1 and CC 11 dynamics, articulations) by first finding what sounds mechanical, then trying the smallest changes and hearing them against the original. Use when the musician says a part sounds stiff, robotic, quantized or "MIDI", or before bouncing an orchestral or band mock-up. Not for writing new parts (use cubase-orchestrate or cubase-rhythm-section) or tightening recorded audio (use cubase-tool-guide).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Make a part sound played
@@ -23,6 +23,10 @@ unheard.
 
 ## 1. Find what sounds mechanical
 
+Use `find_events` with `kind: "note"` on the chosen track IDs. Narrow by pitch and velocity bounds
+to isolate repeated accents. Compare with the unfiltered phrase before changing any note. For an approved
+exception, pass its ID to `edit_notes` and re-read the surrounding attacks. Protect intentional repetitions.
+
 Read and measure each part in scope, then listen to it alone and in the mix (`export_mix` with `tracks`):
 
 - `get_notes`: identical velocities across a phrase, every note the same length, every note exactly on the grid.
@@ -36,6 +40,10 @@ Name the problems with times in the clip, for example "bar 5-8: all violin notes
 chorus". Only fix what you heard or measured.
 
 ## 2. Candidates, smallest first
+
+If the musician asks to inspect the phrase, use `set_selection` on its unique part ID, confirm it,
+then check `project_view` for the key editor. Keep edits scoped to the approved note IDs even when
+the whole part is visible.
 
 Try one dimension at a time, so each change can be heard on its own:
 

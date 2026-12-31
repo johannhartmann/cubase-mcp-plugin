@@ -1,7 +1,7 @@
 ---
 name: cubase-hook-clarity
 description: Find out whether a weak hook is caused by the tune or by the accompaniment, by comparing its repetitions and auditioning tightly scoped variations. Use when a hook gets lost somewhere in the song, or the musician asks whether the melody or the backing is to blame. Not for writing a new hook (use cubase-topline), a hook that should evolve through the song (use cubase-motif-development) or a mix problem already located (use cubase-mix-by-ear).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Is it the tune or the accompaniment?
@@ -44,6 +44,9 @@ Follow `cubase-listening`. Memorability is a musical judgment. Describe what a l
 
 ## 2. Change the accompaniment first
 
+- Use `find_events` to locate competing attacks at the hook entrance. If a double disappears, check
+  `trace_signal` on its channel and group first. Keep the hook locked while testing an accompaniment change.
+
 - Protect what the musician fixed: lyrics, pitches, rhythm.
 - Test an **accompaniment-only** change first, on the competing track's part. Examples:
   - thin a competing line (`create_variations` kind `sparse`);
@@ -78,7 +81,7 @@ Follow `cubase-listening`. Memorability is a musical judgment. Describe what a l
 
 ## 4. Decide
 
-- Record the musician's preference **separately** from your own assessment. The musician picks in the companion;
+- Record the musician's preference **separately** from your own assessment. The musician picks in the MCP for Cubase editor;
   `audition_takes` `status` shows that pick, `reveal` what each take was. Never vote for a take you did not hear.
 - A tie is allowed, and so is "keep the original". Two identical versions (an A/A pair) should give no preference.
 - Never claim a benefit you did not hear.

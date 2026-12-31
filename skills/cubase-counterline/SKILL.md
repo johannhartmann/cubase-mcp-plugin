@@ -1,7 +1,7 @@
 ---
 name: cubase-counterline
 description: Write an instrumental countermelody, answer phrase or obbligato line around an existing lead in Cubase, so that it moves when the lead holds or rests and never competes with it, and check that by ear. Use when the musician wants a second line, call-and-response or fills for an instrument. Not for vocal backing parts (use cubase-vocal-arrangement) or the main melody itself (use cubase-topline).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # A line that answers the lead
@@ -20,6 +20,10 @@ If no audio block reached you, say so and name what remains unheard.
 - Open a change set (`begin_changes`) before the first edit and close it (`end_changes`) after the last.
 
 ## 1. Map the lead
+
+- Use `find_tracks` to separate the lead from doubles. Search `find_events` with `kind: "note"`
+  on the lead and competing parts around each intended answer. Check earlier sustained notes before
+  declaring a gap. Keep the lead out of the edit targets.
 
 - `get_notes` of the lead: **keep this result** as its lock. List as bar positions:
   - its active spans (notes changing quickly);

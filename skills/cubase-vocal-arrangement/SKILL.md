@@ -1,7 +1,7 @@
 ---
 name: cubase-vocal-arrangement
 description: Plan doubles, backing harmonies and vocal answers around an existing lead, with recording cues and editable guide MIDI. Use when the musician wants backing vocal parts arranged; sung audio still needs a real recording. Not for a sung demo with a synthetic voice (use cubase-vocal-direction) or an instrumental countermelody (use cubase-counterline).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Backing vocals around a lead
@@ -77,8 +77,13 @@ Never pretend the guide is the vocal.
 
 ## 4. Compare
 
-- Set the guide faders below the lead first (`set_mixer` `volume_db`). Otherwise the comparison measures the guides'
-  level, not the arrangement.
+Resolve the newly created doubles and harmonies with `find_tracks`, then check their entrances with
+`find_events`. Exclude the lead and vocal bus. Use `set_mixer` with `tracks` for a common starting level.
+After balancing the voices individually, `adjust_levels` moves the stack together without flattening
+the blend. For a shared room, verify the return and free slot on each guide before batching `set_send`.
+Check the lead alone again if the words disappear.
+
+- Keep the guides below the lead and hold the same fader balance for both renders.
 - Render a sparse and a fuller treatment over the same range, with `export_mix` `tracks`: lead, band and the
   chosen guides. Compare them with `listen.py ab` and with `analyze_audio` `compare_to`.
 - Do the words, the groove and the next phrase stay clear? Measurements can show added density (crest, low-mid).

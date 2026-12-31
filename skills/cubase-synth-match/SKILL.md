@@ -1,7 +1,7 @@
 ---
 name: cubase-synth-match
 description: Move a synth sound toward a reference (attack, filter, decay, space) through short, reversible, level-matched listening trials on the plug-in's real parameters. Use when the musician wants a sound tweaked to match or to change a quality. Not for choosing among presets (use cubase-preset-by-role) or a problem between tracks in the mix (use cubase-mix-by-ear).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Match a synth timbre by trial
@@ -28,6 +28,12 @@ If no audio block reaches you, say so, judge from measurements only, and name wh
   say so.
 
 ## 2. Real controls only
+
+If the reference is another project track, use `find_tracks` to identify both channels. Check
+`trace_signal` and compare corresponding **effect** slots with `manage_inserts` before attributing a
+difference to the oscillator. For a dry test on disposable probes with identical slots, `set_insert`
+with `tracks` can bypass the same effect together. Restore each initial state. Never copy an instrument
+or assume its samples, modulation and automation are included in an insert transfer.
 
 - Read the plug-in's parameters with `get_plugin_params`: their names, units and ranges. Use `filter`
   ("Filter", "Decay") to find the families.

@@ -1,7 +1,7 @@
 ---
 name: cubase-phrase-to-part
 description: Turn a hummed, sung, played or beatboxed phrase into an editable MIDI part in Cubase (melody or drums), keeping the intended phrasing. Use when the musician gives a recorded idea and wants it as notes for an instrument. Not for a melody written over chords (use cubase-topline) or the parts of a finished recording (use cubase-rebuild-reference).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # A phrase into an editable part
@@ -15,8 +15,9 @@ Follow `cubase-listening` for listening, evidence and records.
 - **Where it comes from:**
   - A clip the musician supplies: read it locally, or hear it as an approved `reference`. To line it up with the
     song, put it on a new audio track with `import_audio` at the position the musician names.
-  - An event in the project: render it with `export_mix`, using `tracks` and the event's `start` / `end` from
-    `project_overview`. A muted track renders silent.
+  - For an event in the project, find the source with `find_tracks`, then use `find_events` with
+    `kind: "audio"` to identify its bounds. Render that track and range with `export_mix`. If silent,
+    check `trace_signal` before inferring a rest. Keep the original track unchanged.
 - **Where it goes:** establish its start, any pickup, and where it belongs in the song, such as "the answer
   after the hook, bar 12". Ask if that is unclear.
 - **Melodic or percussive?** Decide that first. Never force unpitched hits onto a scale.

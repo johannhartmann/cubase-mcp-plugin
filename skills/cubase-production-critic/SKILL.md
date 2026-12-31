@@ -1,11 +1,11 @@
 ---
 name: cubase-production-critic
 description: Assess a mix, demo or revision using audible evidence and explicit limits. Not for a reference comparison, use cubase-reference-intelligence.
-compatibility: Requires cubase-tool-guide and Cubase MCP. Use cubase-listening for audible judgments.
+compatibility: Requires cubase-tool-guide and MCP for Cubase. Use cubase-listening for audible judgments.
 ---
 # Produktionskritik
 
-Nur Cubase MCP. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über Cubase MCP nutzen. Vor dem ersten Test das [gemeinsame Verfahren](../cubase-creative-director/references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
+Nur MCP for Cubase. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über MCP for Cubase nutzen. Vor dem ersten Test das [gemeinsame Verfahren](../cubase-creative-director/references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
 
 ## Prüfauftrag
 
@@ -16,6 +16,10 @@ Bei mehreren Fassungen Zielwirkung und Ausschlussgründe vorab festhalten. Gleic
 Bei gewünschter Referenznähe cubase-reference-intelligence einsetzen. Gestalterische Nähe und musikalische Qualität getrennt berichten. Ohne geeignetes Referenzfenster bleibt nur die Eigenkritik.
 
 ## Wertung
+
+Bei einer fehlenden Stimme zuerst die hörbare Stelle festhalten. Prüfe anschließend mit `find_events`,
+ob dort Material liegt, und mit `trace_signal` den Kanal, seine Gruppen und die Sends. Halte einen
+Routingbefund getrennt vom musikalischen Urteil. Während der Bewertung bleibt der Mix unverändert.
 
 Die [Hörmaßstäbe](references/matrix.md) enthalten elf belegbare Dimensionen und die Profilgrenzen. Nur auf Wunsch Zahlen vergeben. Jede Wertung braucht eine tatsächlich gehörte Belegstelle, eine Grenze und eine Gegenprobe oder den nächsten Test. Fehlende Evidenz bleibt offen. Für die Rechnung bei Bedarf [score.py](scripts/score.py) mit Prüfmetadaten verwenden. Das Skript verarbeitet kein Audio und vergibt keine Hörurteile.
 

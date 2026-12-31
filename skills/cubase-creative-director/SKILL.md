@@ -1,11 +1,11 @@
 ---
 name: cubase-creative-director
 description: Direct a complete Cubase production across stages with explicit choices and listening checks. Not for a single songwriting session, use cubase-song-session.
-compatibility: Requires cubase-tool-guide and Cubase MCP. Use cubase-listening for audible judgments.
+compatibility: Requires cubase-tool-guide and MCP for Cubase. Use cubase-listening for audible judgments.
 ---
 # Produktionsleitung
 
-Nur Cubase MCP. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über Cubase MCP nutzen. Vor dem ersten Test das [gemeinsame Verfahren](references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
+Nur MCP for Cubase. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über MCP for Cubase nutzen. Vor dem ersten Test das [gemeinsame Verfahren](references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
 
 ## Auftrag begrenzen
 
@@ -18,6 +18,10 @@ Bei freier Suche pro Schritt zwei bis drei eigenständige Ansätze nach Nutzerbu
 Erst am Favoriten eine Variable je Hypothese ändern. Nach zwei erfolglosen Reparaturen Ursache neu bewerten, stärksten belegten Stand behalten und den ungelösten Konflikt dokumentieren. Unabhängige Arbeiten fortsetzen. Ergebnis im Anschluss gegen den unveränderten Stand prüfen.
 
 ## Nur beauftragte Phasen laden
+
+Bei einem bestehenden Projekt die vereinbarten Rollen mit `find_tracks` und die betroffenen Passagen
+mit `find_events` eingrenzen. Der ausführende Skill erhält die freigegebenen Spur-IDs, Taktgrenzen und
+geschützten Stimmen. Vor einer gemeinsamen Bearbeitung die Zuordnung erneut prüfen.
 
 Bei einem Hook-Auftrag nach der geprüften Kernpassage enden. Bei vorhandenem Material am ersten belegten Problem ansetzen. Ohne Referenzaufnahme die eigene Zielwirkung verwenden und Referenznähe offenlassen.
 

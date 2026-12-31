@@ -1,11 +1,11 @@
 ---
 name: cubase-reference-intelligence
 description: Compare a Cubase passage with a reference by musical role and matched listening windows. Not for recreating the arrangement, use cubase-rebuild-reference.
-compatibility: Requires cubase-tool-guide and Cubase MCP. Use cubase-listening for audible judgments.
+compatibility: Requires cubase-tool-guide and MCP for Cubase. Use cubase-listening for audible judgments.
 ---
 # Referenzanalyse
 
-Nur Cubase MCP. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über Cubase MCP nutzen. Vor dem ersten Test das [gemeinsame Verfahren](../cubase-creative-director/references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
+Nur MCP for Cubase. Bei Analyse das Projekt unverändert lassen. Für neue synthetische Vocals nur Omnivocal über MCP for Cubase nutzen. Vor dem ersten Test das [gemeinsame Verfahren](../cubase-creative-director/references/vergleich.md) zu Zugriff, Auswahl, Hörbelegen und Rückwegen anwenden.
 
 ## Vergleich aufbauen
 
@@ -20,6 +20,10 @@ Je Paar Quelle und Fassung, Referenzsekunden, eigene Takte, musikalische Funktio
 Bei Mono-Hörprobe räumliche Aussagen auf bestätigte Messwerte beschränken. Identische Kanäle im Export lokalisieren den Fehler noch nicht. Erst bei gleichem Quellsignal, Routing, Abgriff und Messverfahren die Ursache eingrenzen.
 
 ## In drei Durchgängen hören
+
+Ordne im eigenen Projekt mit `find_events` die Einsätze dem Vergleichsabschnitt zu. Wenn eine Schicht
+unerwartet fehlt, prüfe ihren Signalweg mit `trace_signal`. Für die Referenzdatei bleiben Zeitmarken
+im freigegebenen Ausschnitt maßgeblich.
 
 - **Form und Stimme.** Zeitpunkt des ersten markanten Ereignisses, Länge bis zum Titel, Auftakt, Wiederholung, Registerwechsel, Konsonanten, Atemstellen. Wo wechselt die Dichte, was bleibt erkennbar?
 - **Band.** Kick und Bass auf gemeinsamen und getrennten Akzenten, Bassbewegung unter gehaltenen Stimmen, harmonischer Rhythmus, Gegenstimmen und Leerstellen. Exakte Töne und Akkorde nur bei belastbarer Transkription angeben. Eine Stereosumme verrät keine sicheren Einzelspurpegel.

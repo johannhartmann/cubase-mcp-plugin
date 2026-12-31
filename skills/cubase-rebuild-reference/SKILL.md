@@ -1,7 +1,7 @@
 ---
 name: cubase-rebuild-reference
 description: Rebuild a passage of a stereo recording or stems as separate, editable Cubase tracks (drums, bass, chords, lead, answers). Use when the musician wants the actual parts of a recording reconstructed. Not for borrowing a reference's production idea (use cubase-adapt-reference) or turning a hummed idea into notes (use cubase-phrase-to-part).
-compatibility: Needs a running Cubase with the cubase-mcp server connected to the agent as an MCP server, and the cubase-tool-guide and cubase-listening skills.
+compatibility: Requires Cubase running and MCP for Cubase connected to the agent, and the cubase-tool-guide and cubase-listening skills.
 ---
 
 # Rebuild a reference as editable parts
@@ -24,7 +24,7 @@ Ask, or infer it from the words:
 - **Scope first.** Call `begin_changes` with the musician's words, and touch only the bars and tracks they named.
 - **The source.** The musician supplies the recording or stems:
   - A local client reads the file itself.
-  - Otherwise, the musician approves it in the companion and you hear it with `preview_audio(reference)`.
+  - Otherwise, the musician approves it in the MCP for Cubase editor and you hear it with `preview_audio(reference)`.
   - To work with it in project time, `import_audio` places it on a track of its own. The file stays where it is and
     is only read; keep that track out of every render of the reconstruction (`export_mix` with `tracks`), and
     remove or mute it at the end if the musician wants it gone.
@@ -69,6 +69,10 @@ Ask, or infer it from the words:
   you have already written (it shows, for example, which bass note makes an inversion).
 
 ## 3. Build in order
+
+Keep imported sources and new parts separate. Before adding another layer, use `find_tracks` and
+`find_events` to check for an existing entry at the anchor. For a requested folder move, batch
+`update_track` with `tracks` containing only new parts’ track IDs. Recheck the originals after the move.
 
 1. **Drums**, then **bass**: the time map lives or dies here.
 2. **Chord rhythm**: write chord events (`write_chords`) where the track supports them, and the comping as notes.
